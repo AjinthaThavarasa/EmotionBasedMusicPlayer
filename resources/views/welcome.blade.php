@@ -131,17 +131,18 @@
             <!-- Text -->
             <div class="col-md-6">
                 <h1>
-                    <span>Music</span> that matches <br> your mind.
+                    <span>HeartBeat</span>: Your Mood, Your Choice.
                 </h1>
                 <p>
-                    HeartBeat uses AI to read your emotional state and automatically plays 
-                    the perfect music for your mood. Relax, focus, or energize instantly.
+                    HeartBeat is detects your current mood 
+using face recognition and provides suitable music, videos, stories, or diary 
+writing options to enhance your emotional well-being.
                 </p>
 
-                <div class="mt-4">
+                <!-- <div class="mt-4">
                     <a href="#" class="btn-download">DOWNLOAD NOW</a>
                     <a href="#" class="btn-trial">START FREE TRIAL</a>
-                </div>
+                </div> -->
             </div>
 
             <!-- Image -->

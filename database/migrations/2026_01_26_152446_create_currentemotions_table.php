@@ -11,11 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('emotions', function (Blueprint $table) {
+        Schema::create('currentemotions', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('name'); // sad, happy, angry, calm, etc.
             $table->timestamps();
         });
+       
     }
 
     /**
@@ -23,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('emotions');
+        Schema::dropIfExists('currentemotions');
     }
 };

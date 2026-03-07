@@ -100,7 +100,8 @@
                     </h2>
                     <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                         <div class="accordion-body">
-                            HeartBeat uses AI-powered facial recognition, emoji selection, and text analysis to detect your current emotional state. Once detected, it automatically creates a music playlist matching your mood.
+                             HeartBeat uses AI-powered face recognition to detect your current emotional state. 
+    Once your mood is identified, it provides personalized content including music, short videos, stories, and diary writing.
                         </div>
                     </div>
                 </div>
@@ -137,12 +138,18 @@
                 <div class="accordion-item mb-3">
                     <h2 class="accordion-header" id="faqFour">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
-                            <i class="bi bi-question-circle faq-icon"></i> What types of music does HeartBeat play?
+                            <i class="bi bi-question-circle faq-icon"></i> What types of content does HeartBeat provide?
                         </button>
                     </h2>
                     <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                         <div class="accordion-body">
-                            HeartBeat has a wide variety of playlists including pop, classical, jazz, electronic, and calming tracks. The AI selects songs that best match your detected emotion.
+                            Based on your detected emotion, HeartBeat offers a variety of personalized content:
+    <ul>
+        <li>🎵 Music</li>
+        <li>🎬 Short Videos</li>
+        <li>📖 Short Stories</li>
+        <li>✍️ Diary Writing</li>
+    </ul>
                         </div>
                     </div>
                 </div>

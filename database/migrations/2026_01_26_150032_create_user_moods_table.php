@@ -11,8 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('contents', function (Blueprint $table) {
-            $table->string('category')->after('type');
+        Schema::create('user_moods', function (Blueprint $table) {
+            
+            $table->id();
+    $table->foreignId('user_id')->constrained()->onDelete('cascade');
+    $table->foreignId('emotion_id')->constrained();
+    $table->integer('no_improve_count')->default(0);
+    $table->timestamps();
         });
     }
 
@@ -21,8 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('contents', function (Blueprint $table) {
-            $table->dropColumn('category');
-        });
+        Schema::dropIfExists('user_moods');
     }
 };

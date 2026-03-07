@@ -79,7 +79,8 @@
         <div class="col-12">
             <h1 class="section-title">About HeartBeat</h1>
             <p class="sub-text">
-                The next-generation music platform that understands you — literally.
+                 HeartBeat is an emotion-based platform that understands your feelings and provides 
+    personalized content to match your mood.
             </p>
         </div>
     </div>
@@ -90,10 +91,17 @@
             <div class="highlight-box">
                 <h3 class="text-white mb-2">🎧 What is HeartBeat?</h3>
                 <p>
-                    HeartBeat is an AI-powered music application that understands your emotions and 
-                    plays the perfect song for your current mood. Whether you smile, type a message, 
-                    or choose an emoji — HeartBeat detects your emotional state and instantly builds 
-                    the best playlist for you.
+                   HeartBeat is an AI-powered emotion-based platform that detects your current emotion 
+through face recognition. Based on your detected mood, HeartBeat provides personalized 
+options such as:
+<ul>
+    <li>🎵 Music</li>
+    <li>🎬 Short Videos</li>
+    <li>📖 Short Stories</li>
+    <li>✍️ Diary Writing</li>
+</ul>
+This helps users relax, uplift their mood, or express themselves creatively.
+
                 </p>
             </div>
         </div>
@@ -105,19 +113,10 @@
             <div class="highlight-box">
                 <h3 class="text-white mb-2">🧠 How It Works</h3>
                 <p>
-                    HeartBeat integrates advanced Artificial Intelligence and Emotion Recognition 
-                    to determine how you feel using:
-                </p>
+                    HeartBeat uses Artificial Intelligence and face recognition technology to detect your current emotion. 
+Once your emotion is identified, the system offers content tailored to your mood, including 
+music, short videos, stories, and diary writing — all designed to enhance your emotional well-being.
 
-                <ul>
-                    <li>✔ Facial Emotion Recognition (Happy, Sad, Neutral, Angry, etc.)</li>
-                    <li>✔ Emoji-based Mood Selection</li>
-                    <li>✔ Simple Text Emotion Analysis</li>
-                </ul>
-
-                <p>
-                    Once your emotion is identified, the system automatically selects and plays 
-                    music that matches your mood — helping you relax, focus, or uplift your spirit.
                 </p>
             </div>
         </div>
@@ -133,8 +132,8 @@
                 <div class="icon-box"><i class="bi bi-lightning-charge-fill"></i></div>
                 <h4 class="text-white">Our Mission</h4>
                 <p>
-                    To connect human emotions with intelligent music choices — making 
-                    every listening experience personalized and meaningful.
+                    To connect human emotions with intelligent digital content — making every experience personalized and meaningful.
+
                 </p>
             </div>
         </div>
@@ -144,8 +143,8 @@
                 <div class="icon-box"><i class="bi bi-lightbulb"></i></div>
                 <h4 class="text-white">Our Vision</h4>
                 <p>
-                    To become the world’s smartest emotion-aware music companion using 
-                    AI, psychology, and adaptive sound technologies.
+                    To become the world’s smartest emotion-aware platform that delivers music, videos, stories, and diary writing based on AI-powered face recognition.
+
                 </p>
             </div>
         </div>
@@ -155,8 +154,8 @@
                 <div class="icon-box"><i class="bi bi-music-note-beamed"></i></div>
                 <h4 class="text-white">Why HeartBeat?</h4>
                 <p>
-                    Because music becomes powerful when it understands you — and HeartBeat 
-                    makes every beat sync perfectly with how you feel right now.
+                    Because content becomes more engaging when it understands your emotions — HeartBeat provides a personalized experience for every mood and moment.
+
                 </p>
             </div>
         </div>

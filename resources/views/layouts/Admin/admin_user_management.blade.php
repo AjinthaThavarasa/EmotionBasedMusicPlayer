@@ -4,61 +4,70 @@
 @section('page_title', 'User Management Table')
 
 @section('content')
+
+{{-- Success Message --}}
 @if(session('success'))
-<div class="alert alert-success alert-dismissible fade show" role="alert" style="text-align:center;">
+<div class="alert alert-success alert-dismissible fade show text-center" role="alert">
     {{ session('success') }}
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 @endif
 
 
+
 <div class="table-responsive">
-    <table class="table table-hover text-center">
-        <thead>
+    <table class="table table-hover text-center align-middle">
+        <thead class="table-dark">
             <tr>
-                <th scope="col">ID</th>
-                <th scope="col">Username</th>
-                <th scope="col">Email</th>
-                <th scope="col">Role</th>
-                <th scope="col">Address</th>
-                <th scope="col">Mobile Number</th>
-                <th scope="col">Date Of Birth</th>
-                <th scope="col">Gender</th>
-                <th scope="col">Action</th>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Address</th>
+                <th>Mobile</th>
+                <th>DOB</th>
+                <th>Gender</th>
+                <th>Status</th>
+                <th>Action</th>
             </tr>
         </thead>
+
         <tbody>
-            @forelse($users as $index => $user)
-                <tr>
-                    <th scope="row">{{ $index + 1 }}</th>
-                    <td>{{ $user->username }}</td>
-                    <td>{{ $user->email }}</td>
-                    <td>{{ $user->role }}</td>
-                    <td>{{ $user->address }}</td>
-                    <td>{{ $user->mobile }}</td>
-                    <td>{{ $user->dob }}</td>
-                    <td>{{ $user->gender }}</td>
-                    <td class="text-center">
-                        <div class="d-flex justify-content-center gap-2">
-                            <a href="{{ route('user.edit', $user->id) }}" class="btn btn-sm btn-primary" title="Edit">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-                            <form action="{{ route('user.destroy', $user->id) }}" method="POST" class="m-0 p-0">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-danger" title="Delete" onclick="return confirm('Are you sure you want to delete this user?')">
-                                    <i class="bi bi-trash"></i>
-                                </button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="9" class="text-center">No users found.</td>
-                </tr>
-            @endforelse
+        @forelse($users as $index => $user)
+            <tr>
+                <td>{{ $index + 1 }}</td>
+                <td>{{ $user->username }}</td>
+                <td>{{ $user->email }}</td>
+                <td>{{ ucfirst($user->role) }}</td>
+                <td>{{ $user->address ?? '-' }}</td>
+                <td>{{ $user->mobile ?? '-' }}</td>
+                <td>{{ $user->dob ?? '-' }}</td>
+                <td>{{ ucfirst($user->gender) ?? '-' }}</td>
+
+                <td>
+                    @if($user->status)
+                        <span class="badge bg-success">Active</span>
+                    @else
+                        <span class="badge bg-danger">Blocked</span>
+                    @endif
+                </td>
+
+                <td>
+                    <a href="{{ route('user.status', $user->id) }}"
+                       class="btn btn-sm action-btn {{ $user->status ? 'btn-danger' : 'btn-success' }}">
+                        {{ $user->status ? 'Block' : 'Activate' }}
+                    </a>
+                </td>
+            </tr>
+        @empty
+            <tr>
+                <td colspan="10" class="text-center text-muted">
+                    No users found.
+                </td>
+            </tr>
+        @endforelse
         </tbody>
     </table>
 </div>
+
 @endsection

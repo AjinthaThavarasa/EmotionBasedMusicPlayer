@@ -40,6 +40,6 @@ public function register(Request $request) {
     'role'     => 'user', 
 ]);
  
-       return redirect()->route('welcome')->with('success', 'Registered successfully.');
+      return redirect()->back()->with('success', 'Registered successfully! You can now login 🎧');
 }
 }

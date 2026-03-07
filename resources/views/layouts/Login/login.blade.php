@@ -14,8 +14,36 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            flex-direction: column;
+            min-height: 100vh;
             color: #fff;
+        }
+
+        /* Top messages */
+        .top-messages {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 20px;
+            z-index: 100;
+        }
+
+        .top-messages .error-message,
+        .top-messages .success-message {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .top-messages .error-message {
+            background: #ff4d4d;
+            color: white;
+        }
+
+        .top-messages .success-message {
+            background: #28a745;
+            color: white;
         }
 
         .login-container {
@@ -132,10 +160,8 @@
             left: 0;
             right: 0;
             bottom: 0;
-            /* Use a high-resolution image */
             background: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb218MHx8bXVzaWMlMjBiYWNrZ3JvdW5kfHx8fHx8MTY5MDI1MzQwNQ&ixlib=rb-4.0.3&q=80&w=1080') no-repeat center center;
             background-size: cover;
-            /* filter: blur(8px); optional subtle blur */
             z-index: 1;
         }
 
@@ -147,7 +173,6 @@
             right: 0;
             bottom: 0;
             background: rgba(0, 0, 0, 0.5);
-            /* Dark overlay */
             z-index: 2;
         }
 
@@ -166,8 +191,24 @@
 </head>
 
 <body>
-    <div class="login-container">
+    <!-- Top messages -->
+    <div class="top-messages">
+        @if ($errors->any())
+            <div class="error-message">
+                @foreach ($errors->all() as $error)
+                    {{ $error }}<br>
+                @endforeach
+            </div>
+        @endif
 
+        @if(session('success'))
+            <div class="success-message">
+                {{ session('success') }}
+            </div>
+        @endif
+    </div>
+
+    <div class="login-container">
         <!-- Left: form -->
         <div class="login-left">
             <div class="logo">
@@ -176,37 +217,24 @@
             </div>
             <h1>Welcome to HeartBeat</h1>
             <p>Login to your account and let music sync with your emotions.</p>
-            @if(session('success'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert" style="text-align:center;">
-                {{ session('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-            @endif
 
-            <form action="{{ route('login_submit') }}" method="POST" enctype="multipart/form-data">
-
+            <form action="{{route('login_submit')}}" method="POST" enctype="multipart/form-data">
                 @csrf
-
-
                 <input type="email" name="email" placeholder="Email" required>
-
                 <input type="password" name="password" placeholder="Password" required>
-
                 <button type="submit">Sign In</button>
 
                 <div class="options">
                     <label>
                         <input type="checkbox" name="remember"> Remember Me
                     </label>
-
-                    <a href="{{ route('forgetpassword') }}">Forgot Password?</a>
+                    <a href="/forgot-password">Forgot Password?</a>
                 </div>
             </form>
         </div>
 
         <!-- Right: image -->
         <div class="login-right"></div>
-
     </div>
 </body>
 

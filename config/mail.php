@@ -49,6 +49,8 @@ return [
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
+       
+
         'ses' => [
             'transport' => 'ses',
         ],
@@ -114,5 +116,17 @@ return [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
+    // Source - https://stackoverflow.com/a
+// Posted by Ahmed Numaan, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-01-23, License - CC BY-SA 4.0
+
+'stream' => [
+        'ssl' => [
+            'allow_self_signed' => true,
+            'verify_peer' => false,
+            'verify_peer_name' => false,
+        ],
+    ]
+
 
 ];

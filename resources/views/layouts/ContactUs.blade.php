@@ -92,6 +92,11 @@
 <body>
 
 <div class="container py-5">
+    @if(session('success'))
+    <div class="alert alert-success mt-3">
+        {{ session('success') }}
+    </div>
+@endif
 
     <!-- PAGE HEADER -->
     <div class="row mb-5 text-center">
@@ -109,25 +114,26 @@
 
         <!-- CONTACT FORM -->
         <div class="col-md-7">
-            <form>
+            <form action="{{ route('contact.submit') }}" method="POST">
+                @csrf
                 <div class="mb-3">
                     <label>Your Name</label>
-                    <input type="text" class="form-control" placeholder="Your Name" required>
+                    <input type="text" name="name" class="form-control" placeholder="Your Name" required>
                 </div>
 
                 <div class="mb-3">
                     <label>Your Email</label>
-                    <input type="email" class="form-control" placeholder="Your Email" required>
+                    <input type="email" name="email" class="form-control" placeholder="Your Email" required>
                 </div>
 
                 <div class="mb-3">
                     <label>Subject</label>
-                    <input type="text" class="form-control" placeholder="Subject" required>
+                    <input type="text" name="subject" class="form-control" placeholder="Subject" required>
                 </div>
 
                 <div class="mb-3">
                     <label>Your Message</label>
-                    <textarea class="form-control" rows="6" placeholder="Your Message" required></textarea>
+                    <textarea class="form-control" name="message" rows="6" placeholder="Your Message" required></textarea>
                 </div>
 
                 <button type="submit" class="btn btn-send">Send Message</button>

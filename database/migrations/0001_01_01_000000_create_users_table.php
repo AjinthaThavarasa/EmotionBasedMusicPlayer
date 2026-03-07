@@ -21,6 +21,7 @@ return new class extends Migration
         $table->date('dob');
         $table->enum('gender', ['male', 'female', 'other']);
         $table->string('password');
+        
         $table->rememberToken();
         $table->timestamps();
     });
@@ -49,5 +50,8 @@ public function down(): void
     Schema::dropIfExists('sessions');
     Schema::dropIfExists('password_reset_tokens');
     Schema::dropIfExists('users');
+
+    
 }
+
 };
