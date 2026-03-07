@@ -13,93 +13,6 @@ class EmotionController extends Controller
     // 🔹 Detect Emotion (Flask API call)
     public function detectEmotion(Request $request)
     {
-//     {
-//         $file = $request->file('image');
-
-//         $response = Http::attach(
-//             'image',
-//             fopen($file->getRealPath(), 'r'),
-//             $file->getClientOriginalName()
-//         )->post('http://127.0.0.1:5000/predict-emotion');
-
-//         return response()->json($response->json());
-//     }
-
-//     // 🔹 Save Emotion in Session
-//     public function saveEmotion(Request $request)
-//     {
-//         $request->validate([
-//             'emotion' => 'required|string'
-//         ]);
-
-//         // Convert to lowercase
-//         $emotionText = strtolower($request->emotion);
-
-//         // FER2013 Emotion Mapping
-//         // 0=angry, 1=disgust, 2=fear, 3=happy, 4=sad, 5=surprise, 6=neutral
-//         $emotionMap = [
-//             'angry' => 0,
-//             'disgust' => 1,
-//             'fear' => 2,
-//             'happy' => 3,
-//             'sad' => 4,
-//             'surprise' => 5,
-//             'neutral' => 6
-//         ];
-
-//         $emotion_id = $emotionMap[$emotionText] ?? 6; // default neutral
-
-//         // 🔥 Emotions that require healing check
-//         $healingEmotions = ['sad', 'angry', 'fear', 'disgust'];
-
-//         session([
-//             'user_emotion'        => $emotion_id,
-//             'user_emotion_text'   => $emotionText,
-//             'needs_healing_check' => in_array($emotionText, $healingEmotions),
-//             'healing_attempt'     => 1
-//         ]);
-
-//         return response()->json([
-//             'status' => 'ok',
-//             'emotion_saved' => $emotionText,
-//             'healing_required' => in_array($emotionText, $healingEmotions)
-//         ]);
-        
-//     }
-
-//     public function detectFromBase64(Request $request)
-// {
-//     $image = $request->image;
-
-//     $image = str_replace('data:image/jpeg;base64,', '', $image);
-//     $image = base64_decode($image);
-
-//     $tempPath = storage_path('app/temp.jpg');
-//     file_put_contents($tempPath, $image);
-
-//     $response = Http::attach(
-//         'image',
-//         fopen($tempPath, 'r'),
-//         'temp.jpg'
-//     )->post('http://127.0.0.1:5000/predict-emotion');
-
-//     unlink($tempPath);
-
-//     return response()->json($response->json());
-// }
-// public function storeLog(Request $request)
-// {
-//     EmotionLog::create([
-//         'user_id' => Auth::id(),
-//         'old_emotion' => $request->old_emotion,
-//         'old_confidence' => $request->old_confidence,
-//         'new_emotion' => $request->new_emotion,
-//         'new_confidence' => $request->new_confidence,
-//         'improvement' => $request->improvement,
-//     ]);
-
-//     return response()->json(['status' => 'saved']);
-// }
 
         $file = $request->file('image');
 
@@ -110,6 +23,7 @@ class EmotionController extends Controller
         )->post('http://127.0.0.1:5000/predict-emotion');
 
         return response()->json($response->json());
+        
     }
 
     // ─────────────────────────────────────────
